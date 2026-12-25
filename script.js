@@ -11,11 +11,10 @@ let padsLocked = false; // true while the pattern plays and between levels
 let highScore = Number(load("simon-high-score")) || 0;
 let soundOn = load("simon-sound") !== "off";
 
-const sounds = {};
-[...btnColors, "wrong"].forEach((name) => {
-  sounds[name] = new Audio("./sounds/" + name + ".mp3");
-  sounds[name].preload = "auto";
-});
+// Background effects stay silent while the pattern plays, so its notes are clear
+hero.onSound = (name) => {
+  if (soundOn && !(gameStarted && padsLocked)) sfx.playSoft(name);
+};
 
 $("#high-score span").text(highScore);
 $("#sound").attr("aria-pressed", String(soundOn));
@@ -50,6 +49,8 @@ function startGame() {
   $("body").addClass("playing");
   $(".btn").removeClass("missed");
   $("#high-score").removeClass("new-best");
+  hero.reset();
+  playSound("start");
   nextLevel();
 }
 
@@ -58,6 +59,8 @@ function nextLevel() {
   userPattern = [];
   padsLocked = true;
   gamePattern.push(btnColors[Math.floor(Math.random() * 4)]);
+
+  if (level === 10 || level === 20) hero.calm();
 
   $("#hub-text").text(level);
   $("#hub").attr("aria-label", "Level " + level);
@@ -96,10 +99,28 @@ function pressPad(color) {
 
     if (userPattern.length === gamePattern.length) {
       padsLocked = true;
-      $("#level-title").text("Nice!");
-      setTimeout(nextLevel, 700);
+      setTimeout(nextLevel, celebrate(level));
     }
   }
+}
+
+// Reacts to a cleared level and returns how long to wait before the next one
+function celebrate(score) {
+  if (score === 10) {
+    hero.cheer();
+    playSound("cheer");
+    $("#level-title").text("10! Simon says good job!");
+    return 2800;
+  }
+  if (score === 20) {
+    hero.watch();
+    playSound("cheer");
+    $("#level-title").text("20! Simon is watching you now");
+    return 3600;
+  }
+  playSound("round");
+  $("#level-title").text("Nice!");
+  return 700;
 }
 
 function gameOver() {
@@ -109,6 +130,7 @@ function gameOver() {
   gameStarted = false;
   padsLocked = true;
   playSound("wrong");
+  hero.lose();
 
   $("body").removeClass("playing").addClass("game-over");
   $("#" + missed).addClass("missed");
@@ -148,9 +170,7 @@ function lightPad(color, time) {
 
 function playSound(name) {
   if (!soundOn) return;
-  const audio = sounds[name].cloneNode(); // a copy, so quick repeats can overlap
-  audio.volume = 0.3;
-  audio.play().catch(() => {}); // the game still works if the browser blocks sound
+  sfx.play(name);
 }
 
 // Storage can be switched off in the browser, so never let it break the game
@@ -167,3 +187,8 @@ function save(key, value) {
     localStorage.setItem(key, value);
   } catch {}
 }
+
+// index.html?preview=10 or ?preview=20 shows Simon's visits without playing that far
+const preview = new URLSearchParams(location.search).get("preview");
+if (preview === "10") setTimeout(hero.cheer, 800);
+if (preview === "20") setTimeout(hero.watch, 800);

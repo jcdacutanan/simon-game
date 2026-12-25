@@ -17,14 +17,8 @@
 
   <body>
     <!-- Scenery -->
-    <svg class="web" viewBox="0 0 400 400" aria-hidden="true">
-      <path d="M0 0 400 40M0 0 370 160M0 0 283 283M0 0 160 370M0 0 40 400" />
-      <path d="M90 0Q82 6 89.5 9Q78 20 82.6 35.700Q66 44 63.6 63.600Q44 66 35.7 82.600Q20 78 9 89.500Q6 82 0 90" />
-      <path d="M170 0Q156 9 169 17Q148 38 156 67.500Q124 82 120 120Q82 124 67.5 156Q38 148 17 169Q9 156 0 170" />
-      <path d="M260 0Q240 14 258.7 25.900Q226 58 238.6 103.300Q190 126 183.8 183.800Q126 190 103.3 238.600Q58 226 25.9 258.700Q14 240 0 260" />
-      <path d="M360 0Q332 20 358 35.800Q314 80 330.4 143Q262 174 254.6 254.600Q174 262 143 330.400Q80 314 35.8 358Q20 332 0 360" />
-    </svg>
     <div class="city" aria-hidden="true"></div>
+    <canvas id="scene" aria-hidden="true"></canvas>
 
     <header>
       <h1>Simon</h1>
@@ -80,6 +74,8 @@
       integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
       crossorigin="anonymous"
       referrerpolicy="no-referrer"></script>
+    <script src="sounds.js"></script>
+    <script src="hero.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
