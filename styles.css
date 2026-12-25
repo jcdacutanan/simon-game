@@ -281,8 +281,8 @@ kbd {
 }
 
 .face .band { fill: none; stroke: var(--cream); stroke-width: 6; }
-.face .helmet { fill: #17b897; }
-.face .cup { fill: #ff8a1f; }
+.face .helmet { fill: #2272e0; }
+.face .cup { fill: #e5291f; }
 .face .visor { fill: #0b1b2b; stroke-width: 3; }
 .face .eye { fill: var(--cream); stroke: none; }
 

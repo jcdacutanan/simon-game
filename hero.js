@@ -6,10 +6,10 @@ const hero = (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const INK = "#050b14";
-  const SUIT = "#17b897";
-  const SUIT_DARK = "#0c7a69";
+  const SUIT = "#2272e0";
+  const SUIT_DARK = "#144a9c";
   const CREAM = "#fef2bf";
-  const SCARF = "#ff8a1f";
+  const SCARF = "#e5291f";
   const ROPES = ["#7dff8d", "#ff8c80", "#fff56e", "#74d0ff"];
   const TAU = Math.PI * 2;
 
@@ -167,7 +167,7 @@ const hero = (() => {
         g.closePath();
       }, 1.5);
     });
-    shape(CREAM, () => g.rect(-10, 25, 20, 4), 1.5);
+    shape(SCARF, () => g.rect(-10, 25, 20, 4), 1.5);
 
     limb([9, 4], pose.hands[1], 21, pose.elbows[1], 7, SUIT, CREAM);
     shape(SCARF, () => g.ellipse(0, -2, 11, 5, 0, 0, TAU));
@@ -202,8 +202,10 @@ const hero = (() => {
   function addCrime() {
     // Crooks need open space, so skip the right side when the toy fills it
     const crowded = spot.side && W - device.left - device.d < 130;
-    const fromLeft = crowded || Math.random() < 0.5;
     const flying = Math.random() < 0.4;
+    // Nor should a drone get lost behind Simon while he sits on the left
+    const blocked = flying && staying && spot.side;
+    const fromLeft = crowded || (!blocked && Math.random() < 0.5);
     const s = clamp(H / 520, 0.8, 1.7);
     const depth = rand(0.1, 0.24) * W;
     crimes.push({
