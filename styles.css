@@ -228,6 +228,7 @@ kbd {
 
 @media (hover: hover) and (pointer: fine) {
   kbd { display: block; }
+  body:not(.playing) .hint { display: block; }
 }
 
 .shine {
@@ -341,6 +342,13 @@ kbd {
 }
 
 #steps i.done { background: var(--cream); }
+
+.hint {
+  display: none;
+  margin: 0;
+  -webkit-text-stroke: 5px var(--ink);
+  paint-order: stroke fill;
+}
 
 /* ---------- Motion ---------- */
 

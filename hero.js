@@ -1,5 +1,5 @@
 // Simon, the hero in the background. Purely decoration: the game only calls
-// calm(), cheer(), watch(), lose() and reset(), and works the same without him.
+// calm(), wow(), cheer(), watch(), lose() and reset(), and works the same without him.
 const hero = (() => {
   const canvas = document.getElementById("scene");
   const g = canvas.getContext("2d");
@@ -312,15 +312,28 @@ const hero = (() => {
 
   // ---------- Swinging through ----------
 
-  function startRide() {
-    const s = clamp(H / 620, 0.9, 1.35);
+  function startRide(wow = false) {
+    let s = clamp(H / 620, 0.9, 1.35);
     // Lowest point of the hand holding the rope
-    const low = spot.side ? H * 0.2 : Math.max(headerBottom - 10, device.top - 70 * s);
-    const length = Math.min(H * 0.6, W * 0.4 + 170);
-    const angle = 0.72;
+    let low = spot.side ? H * 0.2 : Math.max(headerBottom - 10, device.top - 70 * s);
+    // When he has something to say, pass above the toy instead of behind it
+    // (or, on a phone held sideways, through the gap to its left)
+    let length = Math.min(H * 0.6, W * 0.4 + 170);
+    let angle = 0.72;
+    const sideways = H < 520 && spot.side;
+    const wide = wow && (spot.side || W > 600);
+    if (wide) {
+      // One long, shallow arc across the whole screen
+      s = Math.min(s, 1.05);
+      low = sideways ? H * 0.42 : Math.max(50, device.top - 62 * s);
+      const half = (W + 180) / 2;
+      const rise = 35;
+      length = (half * half + rise * rise) / (2 * rise);
+      angle = Math.asin(half / length);
+    }
     const arc = 2 * length * Math.sin(angle);
     const hop = arc * 0.28;
-    ride = { s, low, length, angle, arc, hop, dir: pick([1, -1]), gone: 0, speed: clamp(W * 0.36, 230, 520), index: -1 };
+    ride = { wow, talkTo: sideways ? (device.left - 20) / W : 0.84, s, low, length, angle, arc, hop, dir: wow && sideways ? 1 : pick([1, -1]), gone: 0, speed: clamp(W * 0.36, 230, 520) * (wow ? 0.62 : 1), index: -1 };
     mode = "swing";
     t = 0;
   }
@@ -350,7 +363,10 @@ const hero = (() => {
     body.x = p.x - offset[0];
     body.y = p.y - offset[1];
 
-    let free = [-20, 24];
+    // "Wow!": he looks at you and throws his free arm up
+    const along = ride.dir > 0 ? p.x : W - p.x;
+    const talking = ride.wow && along > Math.max(W * 0.16, 180) && along < W * ride.talkTo; // leaves room for the bubble
+    let free = talking ? [-30, -18 + Math.sin(clock * 14) * 5] : [-20, 24];
     const shot = shots[0];
     if (shot) free = aim(body, middle(shot.crime), [-9, 4]);
     if (p.pivot) rope([p.x, p.y], p.pivot, ROPES[p.index % 4]);
@@ -360,7 +376,11 @@ const hero = (() => {
       elbows: [1, 1],
       feet: p.pivot ? [[-20, 54], [6, 62]] : [[-12, 46], [14, 48]],
       knees: [1, -1],
-    }, [0.9, 0.2]);
+    }, talking ? [0, 0.15] : [0.9, 0.2]);
+    if (talking) {
+      ride.talkStart = ride.talkStart || clock;
+      drawBubble(body, { text: "Wow!", t: clock - ride.talkStart }, ride.dir > 0 ? "left" : "right");
+    }
   }
 
   // ---------- Visiting the player ----------
@@ -425,23 +445,26 @@ const hero = (() => {
       feet: [[-9 + kick, 62], [9 + kick, 61]],
       knees: [1, -1],
     }, gaze(body));
-    if (bubble && mode !== "leave") drawBubble(body);
+    if (bubble && mode !== "leave") drawBubble(body, bubble);
   }
 
-  function drawBubble(body) {
-    const size = clamp(13 * spot.s, 19, 30);
+  // Sits beside his head on the given side, or wherever there is room
+  function drawBubble(body, bubble, side) {
+    const size = clamp(13 * (side ? 2 : spot.s), 19, 30);
     const lines = bubble.text.split("\n");
     g.font = `${size}px Bangers, Impact, sans-serif`;
     const w = Math.max(...lines.map((l) => g.measureText(l).width)) + size * 1.4;
     const h = lines.length * size * 1.1 + size * 0.8;
-    const head = [body.x, body.y - 20 * body.s];
+    const head = toScreen(body, [0, -20]);
 
+    const above = head[1] - 26 * body.s - h - 10 > headerBottom;
+    side = side || (!spot.side ? "right" : above ? "above" : "left");
     let x, y, tail;
-    if (!spot.side) {
-      x = head[0] + 30 * body.s;
+    if (side === "right") {
+      x = head[0] + (ride && mode === "swing" ? 44 : 30) * body.s;
       y = head[1] - h * 0.7;
       tail = [head[0] + 24 * body.s, head[1] + 2];
-    } else if (head[1] - 26 * body.s - h - 10 > headerBottom) {
+    } else if (side === "above") {
       x = head[0] - w / 2;
       y = head[1] - 30 * body.s - h;
       tail = [head[0], head[1] - 22 * body.s];
@@ -530,6 +553,7 @@ const hero = (() => {
       if (target && !shots.length) shoot(target);
       if (ride.gone > W + 180) {
         nextEvent = rand(3, 7);
+        if (ride.wow) isCalm = false;
         go("away");
       }
     } else if (mode === "arrive" && t > 0.9) {
@@ -606,6 +630,12 @@ const hero = (() => {
     // Finish what he is doing, so he is free for a visit
     calm() {
       isCalm = true;
+    },
+    // Score 5: swing past with a shout
+    wow() {
+      if (still) return;
+      startRide(true);
+      ride.gone = 60;
     },
     // Score 10: drop by, say well done, swing off again
     cheer() {
