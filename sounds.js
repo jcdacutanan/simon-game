@@ -88,6 +88,14 @@ const sfx = (() => {
         tone("triangle", hz, hz, i * 0.12, i === 3 ? 0.8 : 0.2, 0.2);
       });
     },
+    // A voice-like slide up and back down: "w-ow!"
+    wow() {
+      for (const [type, volume] of [["triangle", 0.3], ["sawtooth", 0.05]]) {
+        tone(type, 220, 620, 0.35, 0.24, volume);
+        tone(type, 620, 260, 0.54, 0.42, volume);
+      }
+      air(300, 1800, 0, 0.5, 0.25, 1.2);
+    },
     // Quiet background effects
     swing: () => air(250, 1100, 0, 0.6, 0.4, 1.2),
     zip() {

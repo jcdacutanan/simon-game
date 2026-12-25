@@ -1,5 +1,5 @@
 const btnColors = ["green", "red", "yellow", "blue"];
-const keys = { q: "green", w: "red", a: "yellow", s: "blue" };
+const keys = { a: "green", s: "red", d: "yellow", f: "blue" };
 const stepTime = 500; // time between two lights of the pattern
 const lightTime = 300; // how long a light stays on
 
@@ -23,16 +23,26 @@ $(".btn").on("click", function () {
   pressPad(this.id);
 });
 
-$("#hub").on("click", function () {
+$("#hub").on("click", play);
+
+function play() {
   if (!gameStarted && !padsLocked) {
     startGame();
   }
-});
+}
 
 $("#sound").on("click", function () {
   soundOn = !soundOn;
   $(this).attr("aria-pressed", String(soundOn));
   save("simon-sound", soundOn ? "on" : "off");
+});
+
+// Space always means play, even if a pad still has the focus from an earlier click.
+// The sound button keeps its normal behaviour.
+$(document).on("keydown keyup", function (e) {
+  if (e.key !== " " || $(e.target).closest("#sound").length) return;
+  e.preventDefault();
+  if (e.type === "keydown" && !e.repeat) play();
 });
 
 $(document).on("keydown", function (e) {
@@ -60,7 +70,7 @@ function nextLevel() {
   padsLocked = true;
   gamePattern.push(btnColors[Math.floor(Math.random() * 4)]);
 
-  if (level === 10 || level === 20) hero.calm();
+  if (level === 5 || level === 10 || level === 20) hero.calm();
 
   $("#hub-text").text(level);
   $("#hub").attr("aria-label", "Level " + level);
@@ -106,6 +116,12 @@ function pressPad(color) {
 
 // Reacts to a cleared level and returns how long to wait before the next one
 function celebrate(score) {
+  if (score === 5) {
+    hero.wow();
+    playSound("wow");
+    $("#level-title").text("5! Wow!");
+    return 2200;
+  }
   if (score === 10) {
     hero.cheer();
     playSound("cheer");
@@ -188,7 +204,8 @@ function save(key, value) {
   } catch {}
 }
 
-// index.html?preview=10 or ?preview=20 shows Simon's visits without playing that far
+// index.html?preview=5, 10 or 20 shows Simon's visits without playing that far
 const preview = new URLSearchParams(location.search).get("preview");
+if (preview === "5") setTimeout(hero.wow, 800);
 if (preview === "10") setTimeout(hero.cheer, 800);
 if (preview === "20") setTimeout(hero.watch, 800);
