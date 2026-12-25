@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Simon</title>
+<g stroke="#050b14" stroke-width="16">
+<path d="M44 262A212 212 0 0 1 468 262" fill="none" stroke-width="50"/>
+<path d="M44 262A212 212 0 0 1 468 262" fill="none" stroke="#fef2bf" stroke-width="20"/>
+<circle cx="256" cy="276" r="196" fill="#6b8595"/>
+</g>
+<path d="M394.6 137.4A196 196 0 0 1 117.4 414.6A210 210 0 0 0 394.6 137.4z" fill="#3d5362"/>
+<circle cx="256" cy="276" r="196" fill="none" stroke="#050b14" stroke-width="16"/>
+<path d="M243.0 184.9L243.0 110.5A166 166 0 0 0 90.5 263.0L164.9 263.0A92 92 0 0 1 243.0 184.9z" fill="#2f9a42" stroke="#050b14" stroke-width="16" stroke-linejoin="round"/><path d="M194.7 143.6A146 146 0 0 0 142.1 184.6" fill="none" stroke="#8fe39b" stroke-width="11" stroke-linecap="round"/>
+<path d="M269.0 184.9L269.0 110.5A166 166 0 0 1 421.5 263.0L347.1 263.0A92 92 0 0 0 269.0 184.9z" fill="#d92d24" stroke="#050b14" stroke-width="16" stroke-linejoin="round"/><path d="M317.3 143.6A146 146 0 0 1 369.9 184.6" fill="none" stroke="#ff9d94" stroke-width="11" stroke-linecap="round"/>
+<path d="M243.0 367.1L243.0 441.5A166 166 0 0 1 90.5 289.0L164.9 289.0A92 92 0 0 0 243.0 367.1z" fill="#e2b91c" stroke="#050b14" stroke-width="16" stroke-linejoin="round"/><path d="M194.7 408.4A146 146 0 0 1 142.1 367.4" fill="none" stroke="#fbe98a" stroke-width="11" stroke-linecap="round"/>
+<path d="M269.0 367.1L269.0 441.5A166 166 0 0 0 421.5 289.0L347.1 289.0A92 92 0 0 1 269.0 367.1z" fill="#1478cc" stroke="#050b14" stroke-width="16" stroke-linejoin="round"/><path d="M317.3 408.4A146 146 0 0 0 369.9 367.4" fill="none" stroke="#86c9ff" stroke-width="11" stroke-linecap="round"/>
+<g stroke="#050b14" stroke-width="16">
+<rect x="12" y="206" width="62" height="140" rx="31" fill="#e5291f"/>
+<rect x="438" y="206" width="62" height="140" rx="31" fill="#e5291f"/>
+<circle cx="256" cy="276" r="90" fill="#2272e0"/>
+</g>
+<path d="M339 256A83 83 0 0 1 173 296Q256 350 339 256z" fill="#144a9c"/>
+<rect x="186" y="234" width="140" height="76" rx="38" fill="#0b1b2b" stroke="#050b14" stroke-width="10"/>
+<ellipse cx="226" cy="272" rx="15" ry="23" fill="#fef2bf"/>
+<ellipse cx="286" cy="272" rx="15" ry="23" fill="#fef2bf"/>
+</svg>

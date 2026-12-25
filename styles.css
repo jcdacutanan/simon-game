@@ -45,22 +45,21 @@ button {
 
 /* ---------- Scenery ---------- */
 
-.web {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: min(60vw, 65vh);
-  fill: none;
-  stroke: var(--cream);
-  stroke-width: 1.5;
-  opacity: 0.2;
-}
-
 .city {
   position: absolute;
   inset: auto 0 0;
   height: 46%;
   background: url("city.svg") center bottom / auto 100% repeat-x;
+}
+
+/* Simon the hero: in front of the moon, behind the toy */
+#scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .moon {
@@ -90,7 +89,7 @@ button {
 
 header {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -176,6 +175,7 @@ main {
 
 .device {
   position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
   display: grid;
@@ -270,20 +270,21 @@ kbd {
 #hub:hover { background: #f5443a; }
 #hub:active { transform: scale(0.96); }
 
-.spider {
+/* Simon's face, as on the logo */
+.face {
   position: absolute;
   inset: 5% 22% 39%;
   width: 56%;
   height: 56%;
-  fill: var(--ink);
   stroke: var(--ink);
-  stroke-width: 4;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+  stroke-width: 5;
 }
 
-.spider ellipse,
-.spider circle { stroke: none; }
+.face .band { fill: none; stroke: var(--cream); stroke-width: 6; }
+.face .helmet { fill: #2272e0; }
+.face .cup { fill: #e5291f; }
+.face .visor { fill: #0b1b2b; stroke-width: 3; }
+.face .eye { fill: var(--cream); stroke: none; }
 
 #hub-text {
   position: relative;
@@ -301,13 +302,14 @@ kbd {
   font-size: calc(var(--d) * 0.17);
 }
 
-.playing .spider { inset: 3%; width: 94%; height: 94%; fill: #2b3e4d; stroke: #2b3e4d; }
+.playing .face { opacity: 0.14; inset: 3%; width: 94%; height: 94%; }
 .playing #hub-text { top: 0; color: var(--cream); }
 
 /* ---------- Status ---------- */
 
 .status {
   position: relative;
+  z-index: 2;
   min-height: 74px;
   text-align: center;
 }
