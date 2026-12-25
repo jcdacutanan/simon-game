@@ -1,3 +1,5 @@
+<img src="logo.svg" alt="Simon logo" width="120" />
+
 # simon-game
 
 Simon game learned from Angela Yu.

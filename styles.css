@@ -270,20 +270,21 @@ kbd {
 #hub:hover { background: #f5443a; }
 #hub:active { transform: scale(0.96); }
 
-.spider {
+/* Simon's face, as on the logo */
+.face {
   position: absolute;
   inset: 5% 22% 39%;
   width: 56%;
   height: 56%;
-  fill: var(--ink);
   stroke: var(--ink);
-  stroke-width: 4;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+  stroke-width: 5;
 }
 
-.spider ellipse,
-.spider circle { stroke: none; }
+.face .band { fill: none; stroke: var(--cream); stroke-width: 6; }
+.face .helmet { fill: #17b897; }
+.face .cup { fill: #ff8a1f; }
+.face .visor { fill: #0b1b2b; stroke-width: 3; }
+.face .eye { fill: var(--cream); stroke: none; }
 
 #hub-text {
   position: relative;
@@ -301,7 +302,7 @@ kbd {
   font-size: calc(var(--d) * 0.17);
 }
 
-.playing .spider { inset: 3%; width: 94%; height: 94%; fill: #2b3e4d; stroke: #2b3e4d; }
+.playing .face { opacity: 0.14; inset: 3%; width: 94%; height: 94%; }
 .playing #hub-text { top: 0; color: var(--cream); }
 
 /* ---------- Status ---------- */
